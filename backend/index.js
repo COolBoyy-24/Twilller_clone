@@ -187,10 +187,10 @@ const transporter = nodemailer.createTransport({
 
 // ─── Subscription plan config ────────────────────────────────────────────────
 const PLANS = {
-  free:   { label: "Free",   priceINR: 0,    tweetLimit: 10,       unlimited: false },
-  bronze: { label: "Bronze", priceINR: 100,  tweetLimit: 3,        unlimited: false },
-  silver: { label: "Silver", priceINR: 200,  tweetLimit: 5,        unlimited: false },
-  gold:   { label: "Gold",   priceINR: 300,  tweetLimit: Infinity, unlimited: true  },
+  free:   { label: "Free",   priceINR: 0,      tweetLimit: 1,        unlimited: false },
+  bronze: { label: "Bronze", priceINR: 10000,  tweetLimit: 3,        unlimited: false },
+  silver: { label: "Silver", priceINR: 30000,  tweetLimit: 5,        unlimited: false },
+  gold:   { label: "Gold",   priceINR: 100000, tweetLimit: Infinity, unlimited: true  },
 };
 
 function getISTHour() {

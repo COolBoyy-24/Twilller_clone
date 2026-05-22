@@ -112,10 +112,10 @@ function SubscriptionModal({ onClose }: { onClose: () => void }) {
   };
 
   const plans = status?.plans || [
-    { key: "free",   label: "Free",   priceINR: 0, tweetLimit: "1" },
-    { key: "bronze", label: "Bronze", priceINR: 1, tweetLimit: "3" },
-    { key: "silver", label: "Silver", priceINR: 2, tweetLimit: "5" },
-    { key: "gold",   label: "Gold",   priceINR: 3, tweetLimit: "Unlimited" },
+    { key: "free",   label: "Free",   priceINR: 0,    tweetLimit: "1" },
+    { key: "bronze", label: "Bronze", priceINR: 100,  tweetLimit: "3" },
+    { key: "silver", label: "Silver", priceINR: 300,  tweetLimit: "5" },
+    { key: "gold",   label: "Gold",   priceINR: 1000, tweetLimit: "Unlimited" },
   ];
 
   return (
