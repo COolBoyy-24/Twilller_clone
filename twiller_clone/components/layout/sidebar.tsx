@@ -28,14 +28,14 @@ const Sidebar = ({ currentPage = "home", onNavigate, notifCount = 0, msgUnread =
   const { t } = useTranslation();
 
   const navigation = [
-    { name: t("home"),         icon: Home,         page: "home" },
-    { name: t("explore"),      icon: Search,        page: "explore" },
-    { name: t("notifications"),icon: Bell,          page: "notifications", badge: notifCount },
-    { name: t("messages"),     icon: Mail,          page: "messages",      badge: msgUnread },
-    { name: t("bookmarks"),    icon: Bookmark,      page: "bookmarks" },
-    { name: t("profile"),      icon: User,          page: "profile" },
-    { name: t("subscribe"),    icon: CreditCard,    page: "subscription" },
-    { name: t("more"),         icon: MoreHorizontal,page: "more" },
+    { name: t("home"), icon: Home, page: "home" },
+    { name: t("explore"), icon: Search, page: "explore" },
+    { name: t("notifications"), icon: Bell, page: "notifications", badge: notifCount },
+    { name: t("messages"), icon: Mail, page: "messages", badge: msgUnread },
+    { name: t("bookmarks"), icon: Bookmark, page: "bookmarks" },
+    { name: t("profile"), icon: User, page: "profile" },
+    { name: t("subscribe"), icon: CreditCard, page: "subscription" },
+    { name: t("more"), icon: MoreHorizontal, page: "more" },
   ];
 
   return (
@@ -54,9 +54,8 @@ const Sidebar = ({ currentPage = "home", onNavigate, notifCount = 0, msgUnread =
               <li key={item.page} className="w-full flex justify-center xl:justify-start">
                 <Button
                   variant="ghost"
-                  className={`xl:w-full justify-center xl:justify-start text-xl py-6 px-4 rounded-full hover:bg-gray-900 ${
-                    isActive ? "font-bold" : "font-normal"
-                  } text-white hover:text-white transition-all`}
+                  className={`xl:w-full justify-center xl:justify-start text-xl py-6 px-4 rounded-full hover:bg-gray-900 ${isActive ? "font-bold" : "font-normal"
+                    } text-white hover:text-white transition-all`}
                   onClick={() => onNavigate(item.page)}
                 >
                   <item.icon className="xl:mr-4 h-7 w-7 shrink-0" />

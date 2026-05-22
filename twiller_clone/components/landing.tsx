@@ -9,13 +9,13 @@ import Feed from "./feed";
 const Landing = () => {
     const [showAuthModal, setShowAuthModal] = useState(false);
     const [authMode, setAuthMode] = useState<'login' | 'signup'>('login');
-    const {user, logout, googlesignin} = useAuth();
+    const { user, logout, googlesignin } = useAuth();
     const openAuthModal = (mode: 'login' | 'signup') => {
         setAuthMode(mode);
         setShowAuthModal(true);
     };
-    if(user){
-        return<Feed/>
+    if (user) {
+        return <Feed />
     }
     return (
         <div className="min-h-screen bg-black text-white flex">
@@ -116,7 +116,7 @@ const Landing = () => {
                     </div>
                 </div>
             </div>
-            <Authmodel isopen={showAuthModal} onclose={()=>setShowAuthModal(false)} initialMode={authMode}/>
+            <Authmodel isopen={showAuthModal} onclose={() => setShowAuthModal(false)} initialMode={authMode} />
         </div>
     )
 }

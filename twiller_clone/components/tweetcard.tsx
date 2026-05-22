@@ -82,6 +82,9 @@ const TweetCard = ({ tweet, onUpdate }: { tweet: any; onUpdate?: (updated: any) 
   // Share toast
   const [copied, setCopied] = useState(false);
 
+  // Delete confirmation modal
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
   const formatNumber = (value?: number) => {
     const num = typeof value === "number" && !isNaN(value) ? value : 0;
     if (num >= 1000000) return (num / 1000000).toFixed(1) + "M";
@@ -196,15 +199,22 @@ const TweetCard = ({ tweet, onUpdate }: { tweet: any; onUpdate?: (updated: any) 
     }
   };
 
-  const handleDelete = async (e: React.MouseEvent) => {
+  const handleDeleteClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setShowMore(false);
+    setShowDeleteConfirm(true);
+  };
+
+  const confirmDelete = async (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!user?._id) return;
-    if (!window.confirm("Are you sure you want to delete this post?")) return;
     try {
       await axiosInstance.delete(`/tweet/${tweet._id}`, { data: { userId: user._id } });
       window.location.reload(); 
     } catch (err) {
       console.error("Failed to delete tweet:", err);
+    } finally {
+      setShowDeleteConfirm(false);
     }
   };
 
@@ -263,7 +273,7 @@ const TweetCard = ({ tweet, onUpdate }: { tweet: any; onUpdate?: (updated: any) 
                     </button>
                     {user?._id === tweetAuthor?._id && (
                       <button
-                        onClick={handleDelete}
+                        onClick={handleDeleteClick}
                         className="w-full text-left px-4 py-3 text-sm text-red-500 hover:bg-red-900/10 flex items-center gap-3 transition-colors"
                       >
                         <Trash2 className="h-4 w-4" /> Delete post
@@ -412,6 +422,34 @@ const TweetCard = ({ tweet, onUpdate }: { tweet: any; onUpdate?: (updated: any) 
       {/* Global click outside handler for more menu */}
       {showMore && (
         <div className="fixed inset-0 z-10" onClick={() => setShowMore(false)} />
+      )}
+
+      {showDeleteConfirm && (
+        <div className="fixed inset-0 z-50 bg-[#5b7083]/40 backdrop-blur-[1px] flex items-center justify-center px-4" onClick={(e) => { e.stopPropagation(); setShowDeleteConfirm(false); }}>
+          <div className="w-full max-w-[320px] rounded-2xl bg-black border border-gray-800 p-6 text-white shadow-2xl" onClick={(e) => e.stopPropagation()}>
+            <h2 className="text-xl font-bold mb-2">
+              <TranslatedText text="Delete post?" />
+            </h2>
+            <p className="text-gray-500 text-[15px] leading-snug mb-6">
+              <TranslatedText text="This can’t be undone and it will be removed from your profile, the timeline of any accounts that follow you, and from search results." />
+            </p>
+            <div className="flex flex-col gap-3">
+              <Button
+                className="w-full bg-[#f4212e] hover:bg-[#d81a27] text-white font-bold rounded-full py-2.5 text-sm transition-colors border-none"
+                onClick={confirmDelete}
+              >
+                <TranslatedText text="Delete" />
+              </Button>
+              <Button
+                variant="outline"
+                className="w-full border-gray-700 text-white bg-transparent hover:bg-white/10 font-bold rounded-full py-2.5 text-sm transition-colors"
+                onClick={(e) => { e.stopPropagation(); setShowDeleteConfirm(false); }}
+              >
+                <TranslatedText text="Cancel" />
+              </Button>
+            </div>
+          </div>
+        </div>
       )}
     </Card>
   );

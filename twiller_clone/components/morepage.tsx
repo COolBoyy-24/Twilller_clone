@@ -103,7 +103,7 @@ export default function MorePage({ onNavigate }: { onNavigate?: (page: string) =
     {
       title: "Account",
       items: [
-        { icon: Settings, label: "Settings and privacy", action: () => notify("info", "Settings panel will be added in next update.") },
+        { icon: Settings, label: "Settings & Privacy", action: () => onNavigate?.("profile") },
         { icon: HelpCircle, label: "Help Center", action: () => window.open("https://help.twitter.com/", "_blank") },
         // { icon: Keyboard, label: "Keyboard shortcuts", action: () => notify("info", "Keyboard shortcuts are not configured yet.") },
       ],
